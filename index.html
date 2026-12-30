@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ruff Mix</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=26">
+<aside class="side"><a id="prof" hidden></a><nav id="tabs"></nav><div id="me"></div></aside>
+<div class="wrap">
+<div class="top"><form id="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" name="search" type="search" placeholder="Search songs, albums or artists" aria-label="Search" autocomplete="off" data-1p-ignore data-lpignore="true"></form><button id="sort" data-a="sort">Sort: Default</button></div>
+<dialog id="signin"><form id="auth"><b>Join to upload and like songs</b><input name="name" placeholder="Username" autocomplete="username" maxlength="20" required><input name="pw" type="password" placeholder="Password (8+ characters)" minlength="8" required><button class="solid" value="login">Log in</button><button value="signup">Create account</button><p id="aerr" role="alert"></p><button type="button" data-a="closein">Not now</button></form></dialog>
+<main>Loading…</main>
+<section id="watch" aria-label="Video" hidden>
+<div class="screen">
+<div id="stage" tabindex="0">
+<video id="vid" playsinline preload="metadata"></video>
+<button id="vbig" data-vc="toggle" data-i="play" aria-label="Play"></button>
+<div id="vbar">
+<div class="vline"><time id="vt0">0:00</time><div class="vseek"><div id="vmarks"></div><input id="vpos" type="range" max="1000" step="1" value="0" aria-label="Seek video"></div><time id="vt1">0:00</time></div>
+<div class="vrow">
+<div class="vside"><button class="ic" data-vc="mute" id="vmute" data-i="vol" aria-label="Mute" title="Mute (M)"></button><input id="vvol" type="range" max="1" step=".02" value="1" aria-label="Video volume"></div>
+<div class="vmid"><button class="ic" data-vc="back" data-i="back" aria-label="Back 10 seconds" title="Back 10s (J)"></button><button id="vplay" data-vc="toggle" data-i="play" aria-label="Play or pause" title="Play or pause (K)"></button><button class="ic" data-vc="fwd" data-i="fwd" aria-label="Forward 10 seconds" title="Forward 10s (L)"></button></div>
+<div class="vside end"><button class="ic" data-vc="loop" id="vloop" data-i="rep" aria-label="Loop" aria-pressed="false" title="Loop"></button><button class="ic" data-vc="pip" id="vpip" data-i="pip" aria-label="Mini player" title="Mini player"></button><button class="ic" data-vc="wide" id="vwide" data-i="wide" aria-label="Wide view" aria-pressed="false" title="Wide view (T)"></button><button class="ic" data-vc="full" id="vfull" data-i="full" aria-label="Full screen" title="Full screen (F)"></button></div>
+</div></div></div>
+<div id="vinfo"></div>
+<div id="vtalk"><h2>Comments</h2><form id="vform" class="composer"><input maxlength="300" placeholder="Comment at the current time" aria-label="Comment" required><button class="solid">Post</button></form><div id="vcomments"></div></div>
+</div>
+<aside id="vmore"></aside>
+</section></div>
+<aside id="queue" aria-label="Queue"></aside>
+<footer id="player">
+<button class="ic close" data-a="full" data-i="down" aria-label="Close player"></button>
+<button id="disc" data-a="full" aria-label="Open player"></button>
+<div class="info" data-a="full"><b id="now">Nothing playing</b><small id="by">Pick a song to start</small><small id="live"></small><small id="upnext"></small></div>
+<div class="ctl"><button class="ic" data-a="shuf" data-i="shuf" aria-label="Shuffle"></button><button class="ic" data-a="prev" data-i="prev" aria-label="Previous"></button><button class="ic back" data-a="back" data-i="back" aria-label="Back 10 seconds"></button><button id="pp" data-a="toggle" data-i="play" aria-label="Play or pause"></button><button class="ic back" data-a="fwd" data-i="fwd" aria-label="Forward 10 seconds"></button><button class="ic" data-a="next" data-i="next" aria-label="Next"></button><button class="ic" id="rep" data-a="rep" data-i="rep" aria-label="Repeat"></button></div>
+<div class="seek"><time id="t0">0:00</time><div id="track"><canvas id="wave"></canvas><span id="tip"></span><input id="pos" type="range" max="1000" value="0" aria-label="Seek"></div><time id="t1">0:00</time></div>
+<div class="extra"><button class="ic" data-a="mute" data-i="vol" aria-label="Mute"></button><input id="vol" type="range" max="1" step=".02" value="1" aria-label="Volume"><button class="ic" id="optbtn" data-i="more" aria-label="Playback options" aria-expanded="false"></button><div id="opts" hidden><div class="set">Sleep timer<div class="seg"><button data-m="0" class=on>Off</button><button data-m="5">5m</button><button data-m="15">15m</button><button data-m="30">30m</button><button data-m="60">60m</button></div></div><button data-a="ab" id="ab">A–B</button></div></div>
+</footer>
+<div id="msg" role="status"></div><div id="drop">Drop to upload</div>
+<dialog id="dlg"><form method="dialog"><p id="dt"></p><input id="di" maxlength="300"><div class="bar"><button class="solid" value="ok">Confirm</button><button value="no">Cancel</button></div></form></dialog>
+<dialog id="biodlg"><form method="dialog"><p>Artist bio</p><textarea id="bio" maxlength="600" rows="6" aria-label="Bio"></textarea><div class="bar"><button class="solid" value="ok">Save bio</button><button value="no">Cancel</button></div></form></dialog>
+<dialog id="namedlg"><form class="stack"><p>Change username</p><input name="name" placeholder="New username" aria-label="New username" autocomplete="off" minlength="3" maxlength="20" required><small></small><p class="err" role="alert"></p><div class="bar"><button class="solid">Save</button><button type="button" data-cancel>Cancel</button></div></form></dialog>
+<dialog id="passdlg"><form class="stack"><p>Change password</p><input name="user" autocomplete="username" hidden readonly><input name="old" type="password" placeholder="Current password" aria-label="Current password" autocomplete="current-password" required><input name="pw" type="password" placeholder="New password (8+ characters)" aria-label="New password" autocomplete="new-password" minlength="8" maxlength="100" required><input name="again" type="password" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password" required><p class="err" role="alert"></p><div class="bar"><button class="solid">Save</button><button type="button" data-cancel>Cancel</button></div></form></dialog>
+<input id="file" type="file" hidden><script type="module" src="/app.js?v=26"></script></html>
